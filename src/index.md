@@ -48,11 +48,11 @@ The playground is the compiler itself. It runs in your browser.
 <span class="lazy-card-note">The compiler guesses the types. It guesses well.</span>
 </a>
 
-<span class="lazy-card lazy-card-soon">
+<a class="lazy-card" href="05-the-honest-language/">
 <span class="lazy-card-number">Chapter 5</span>
 <span class="lazy-card-title">The honest language</span>
-<span class="lazy-card-note">System FC, where nothing is implicit. Not written yet.</span>
-</span>
+<span class="lazy-card-note">See the types and choices that System FC makes explicit.</span>
+</a>
 
 </div>
 
