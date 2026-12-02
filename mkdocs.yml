@@ -2,9 +2,9 @@ site_name: The Lazy Reader
 site_description: For people who will not read the manual. An illustrated guide to the ideas inside the aihc Haskell compiler.
 site_url: https://lazy.aihc.app/
 
-repo_name: ai-haskell-compiler/aihc
-repo_url: https://github.com/ai-haskell-compiler/aihc
-edit_uri: edit/main/docs/aihc-guide/src/
+repo_name: ai-haskell-compiler/lazy.aihc.app
+repo_url: https://github.com/ai-haskell-compiler/lazy.aihc.app
+edit_uri: edit/main/src/
 
 docs_dir: src
 

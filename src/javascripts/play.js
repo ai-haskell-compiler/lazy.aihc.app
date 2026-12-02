@@ -6,11 +6,11 @@
 // an editor and an output pane, and asks the helper again after each edit.
 //
 // The helper is aihc itself, compiled to WebAssembly. It comes from the web
-// kit, which a build writes to play/kit/. The page speaks to the kit only
-// through its entry module, aihc.js. The helper loads once per page, when
+// kit of an AIHC release. The page uses the kit through its entry module,
+// aihc.js. The helper loads once per page, when
 // the first playground scrolls into view.
 
-const KIT = new URL("../play/kit/", import.meta.url);
+const KIT = new URL("https://assets.aihc.app/play/releases/0.3.3/");
 // Each compile playground adds a function that stops its workers.
 const playStops = new Set();
 
