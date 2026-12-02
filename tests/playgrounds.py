@@ -31,6 +31,17 @@ def check_playgrounds(url):
             playground.scroll_into_view_if_needed()
             expect(playground.locator(selector).filter(has_text=text).first).to_be_visible()
 
+        page.goto(f"{url}/05-the-honest-language/")
+        editor = page.get_by_role("textbox", name="Haskell expression")
+        editor.scroll_into_view_if_needed()
+        fc = page.get_by_label("System FC expression")
+        expect(fc).to_contain_text("case ")
+        editor.fill("id True")
+        expect(fc).to_contain_text("@tBool")
+        editor.fill("if () then True else False")
+        expect(page.locator(".lazy-problems")).to_contain_text("Bool")
+        expect(fc).to_have_count(0)
+
         page.goto(f"{url}/01-machine-code/")
         playground = page.locator(".lazy-play")
         playground.get_by_role(
