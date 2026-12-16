@@ -10,7 +10,7 @@
 // aihc.js. The helper loads once per page, when
 // the first playground scrolls into view.
 
-const KIT = new URL("https://assets.aihc.app/play/releases/0.3.3/");
+const KIT = new URL("https://assets.aihc.app/play/releases/1.0.0/");
 // Each compile playground adds a function that stops its workers.
 const playStops = new Set();
 
