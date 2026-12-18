@@ -67,6 +67,6 @@ Try this
 Four chapters in, the compiler has read the text, found every name, and worked out every type.
 It has not changed the program at all.
 That changes in the next chapter.
-The compiler rewrites the program into a smaller, stricter language, where nothing is left implicit.
+The compiler rewrites the program in a smaller language with explicit types.
 
-<span class="lazy-next"><small>Next chapter</small>The honest language. Not written yet.</span>
+<a class="lazy-next" href="../05-the-honest-language/"><small>Next chapter</small>The honest language</a>

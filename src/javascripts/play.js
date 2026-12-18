@@ -1,9 +1,8 @@
 // The playgrounds of The Lazy Reader.
 //
 // Each element with the class "lazy-play" is one playground. Its
-// data-command attribute names the helper command: parse, names, or
-// types. The seed source is the text of its <pre> child. The script builds
-// an editor and an output pane, and asks the helper again after each edit.
+// data-command attribute gives the helper command. Its <pre> child gives
+// the initial source. The helper answers again after each edit.
 //
 // The helper is aihc itself, compiled to WebAssembly. It comes from the web
 // kit of an AIHC release. The page uses the kit through its entry module,
@@ -356,7 +355,7 @@ function buildPlayground(root) {
     autocapitalize: "off",
     autocomplete: "off",
     rows: String(Math.max(3, seed.split("\n").length + 1)),
-    "aria-label": "Haskell source",
+    "aria-label": command === "fc" ? "Haskell expression" : "Haskell source",
   });
   editor.value = seed;
   const status = el("div", { class: "lazy-status", text: "" });
@@ -543,6 +542,9 @@ function buildPlayground(root) {
     if (command === "parse" && answer.tree && answer.errors.length === 0) output.append(renderTree(answer.tree));
     if (command === "names" && answer.names) output.append(renderNames(source, answer));
     if (command === "types" && answer.source && answer.errors.length === 0) output.append(renderTypes(answer));
+    if (command === "fc" && typeof answer.fc === "string" && answer.errors.length === 0) {
+      output.append(el("pre", { class: "lazy-painted", "aria-label": "System FC expression" }, [answer.fc]));
+    }
     if (problems) output.append(problems);
   };
 
@@ -554,7 +556,9 @@ function buildPlayground(root) {
       if (mine !== generation) return;
       status.textContent = "";
       if (!answer.ok) {
-        status.textContent = answer.message;
+        status.textContent = command === "fc" && answer.message === "unknown command fc"
+          ? "This AIHC web kit does not include the System FC command."
+          : answer.message;
         return;
       }
       show(answer, source);
@@ -630,6 +634,7 @@ const PANE_TITLES = {
   parse: "The compiler sees",
   names: "The compiler knows",
   types: "The compiler infers",
+  fc: "System FC",
   compile: "Program output",
 };
 
